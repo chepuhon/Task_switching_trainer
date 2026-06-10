@@ -1,0 +1,75 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #0f172a;
+  color: white;
+}
+
+.app {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px;
+}
+
+.task-area {
+  width: 250px;
+  height: 250px;
+  background: #1e293b;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 30px auto;
+}
+
+.task-area h1 {
+  font-size: 72px;
+}
+
+.rule-indicator {
+  text-align: center;
+  font-size: 24px;
+}
+
+.answers {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+}
+
+.answer-btn,
+button {
+  background: #3b82f6;
+  color: white;
+  border: none;
+  padding: 14px 24px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.stats-panel {
+  margin-top: 40px;
+  background: #1e293b;
+  padding: 20px;
+  border-radius: 16px;
+}
+
+.history-table {
+  width: 100%;
+  margin-top: 40px;
+  border-collapse: collapse;
+}
+
+.history-table td,
+.history-table th {
+  border: 1px solid #334155;
+  padding: 12px;
+}
+
+.chart-wrapper {
+  margin-top: 40px;
+  background: white;
+  padding: 20px;
+  border-radius: 20px;
+}
