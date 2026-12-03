@@ -1,73 +1,35 @@
-# React + TypeScript + Vite
+# Task Switching Trainer
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Браузерный тренажёр переключения внимания. Классифицируйте числа по чётности, а буквы по принадлежности к гласным или согласным. Правило меняется после каждых четырёх ответов. Тренировка заканчивается после 20 ответов или по кнопке «Сброс». Если вы успели ответить хотя бы раз, результат попадёт в историю браузера.
 
-Currently, two official plugins are available:
+## Запуск
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Для проекта подходит Node.js 24 LTS или новее с npm.
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```sh
+npm ci
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Откройте адрес из терминала. Обычно это http://localhost:5173/.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Проверки
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```sh
+npm test
+npm run lint
+npm run format:check
+npm run build
+npm run preview
 ```
+
+`npm run format` применяет Prettier. Сборка находится в `dist/`.
+
+## Структура
+
+- `src/zapusk.tsx` монтирует React, `src/prilozhenie.tsx` собирает интерфейс.
+- `src/igra/` содержит хук игры, модель данных, генератор заданий, расчёты и хранилище.
+- `src/komponenty/` содержит элементы интерфейса и графики Recharts.
+- `src/stili/` содержит стили, `src/proverki/` содержит тесты Jest и React Testing Library.
+
+История хранится в localStorage для текущего адреса сайта и профиля браузера. Кнопка «Очистить историю» удаляет сохранённые результаты тренажёра.

@@ -1,0 +1,112 @@
+:root {
+  font:
+    16px/1.5 system-ui,
+    sans-serif;
+  color-scheme: dark;
+  color: #fff;
+  background: #0f172a;
+}
+
+body {
+  margin: 0;
+}
+
+.prilozhenie {
+  box-sizing: border-box;
+  width: min(100%, 1126px);
+  margin: 0 auto;
+  padding: clamp(16px, 5vw, 40px);
+  text-align: center;
+}
+
+h1 {
+  font-size: clamp(32px, 7vw, 56px);
+}
+h2,
+h3 {
+  margin: 0 0 8px;
+}
+p {
+  margin: 4px 0;
+}
+
+.upravlenie,
+.otvety {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.oblast-zadaniya {
+  display: grid;
+  place-items: center;
+  width: min(100%, 250px);
+  height: 250px;
+  margin: 24px auto;
+  border-radius: 20px;
+  background: #1e293b;
+  font-size: 72px;
+}
+
+.indikator {
+  font-size: 24px;
+}
+.chetnost {
+  color: #93c5fd;
+}
+.glasnost {
+  color: #86efac;
+}
+
+button {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 12px;
+  cursor: pointer;
+  font: inherit;
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.pokazateli,
+.grafiki,
+.istoriya {
+  margin-top: 32px;
+}
+.pokazateli {
+  padding: 16px;
+  border-radius: 16px;
+  background: #1e293b;
+}
+.prokrutka {
+  overflow-x: auto;
+  margin: 8px 0 16px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+td,
+th {
+  border: 1px solid #334155;
+  padding: 8px;
+}
+
+.grafik {
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 20px;
+  color: #0f172a;
+  background: #fff;
+}
